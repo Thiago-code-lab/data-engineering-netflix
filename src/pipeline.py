@@ -72,9 +72,9 @@ class NetflixETLPipeline:
                 return False
             
             # Step 5: Create final pipeline report
+            self.pipeline_end_time = datetime.now()
             self._create_pipeline_report()
             
-            self.pipeline_end_time = datetime.now()
             duration = self.pipeline_end_time - self.pipeline_start_time
             
             log_success("=" * 80)
